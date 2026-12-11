@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index one the smaller denominator base is zero, its exponent is positive, and the larger denominator base is positive. The index zero convention of the paper lies outside this domain.",
+      "clause": "critical-value-function",
+      "conclusion": "The local expression computes the real critical value of Definition Four dot Two, which supplies the values compared in the final equality.",
+      "definitions": "The four outer powers use the same real parameter. The numerator uses bases with one subtracted and the denominator uses bases with the original base subtracted. The source prefactor is implemented by division by the parameter times the natural logarithm of the base.",
+      "dependencies": "The expression uses real exponentiation and the natural logarithm from Mathlib. The rational expression inside the logarithm is the expanded form printed on page seventeen.",
+      "hypotheses": "In the source the parameter and base are strictly larger than one and the index is at least one. The integer bound, primality and positive index bounds supply those conditions at both evaluations.",
+      "nonvacuity": "Both differences of powers are positive on the allowed domain by strict increase of positive real powers on nonnegative bases. The ratio and the parameter times the logarithm of the base are positive.",
+      "quantifiers": "The local function takes real arguments in the order parameter, base and index. The inputs satisfying the source domain occur in both evaluations in the target.",
+      "scope_and_credit": "The function is credited to Steve Fan, Mits Kobayashi and Grant Molnar in Definition Four dot Two. The Lean local definition serves only to state the collision question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distinctness hypothesis excludes the diagonal, and primality excludes zero and one, leaving both real bases strictly larger than one.",
+      "clause": "distinct-prime-pairs",
+      "conclusion": "For each ordered presentation of a distinct pair the conclusion seeks a common value. Interchanging the primes interchanges their indices and reverses the same equality.",
+      "definitions": "The hypotheses use Mathlib natural primality for both variables and natural-number inequality for distinctness. Each prime is later cast to a real as the base of the function.",
+      "dependencies": "Natural-number primality and its lower bound on primes suffice for the real base domain. There is no requirement on the gap between the two primes.",
+      "hypotheses": "Each natural argument must be prime and the two must differ. The source makes no ordering assumption between the two distinct primes.",
+      "nonvacuity": "The pair consisting of two and three satisfies both primality hypotheses and distinctness. Consequently the universal question applies to actual prime pairs.",
+      "quantifiers": "The two prime arguments are universally bound before the existential parameter or either index. This captures the authors asking the question for given distinct primes.",
+      "scope_and_credit": "The common introductory sentence after Equation Seventy-Three fixes distinct primes for all three source questions. The integer restriction belongs to the separately posed third question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bounds allow parameter two and index one. They exclude parameter one, all smaller integers and index zero. The cast preserves the relevant inequalities.",
+      "clause": "integer-witness-and-positive-indices",
+      "conclusion": "A witness consists of one integer parameter in the source domain and a pair of positive indices giving equal values. Its integer type is part of the proposition.",
+      "definitions": "The integer parameter is cast to the reals for both calls. Natural numbers at least one give exactly the positive integer indices in Definition Four dot Nineteen.",
+      "dependencies": "Integer-to-real and natural-to-real coercions are used only for the real-valued function. The existential parameter itself retains its integer type.",
+      "hypotheses": "The parameter is strictly larger than one and each index is at least one. The same parameter is supplied in both calls of the critical-value function.",
+      "nonvacuity": "The individual domains are inhabited by parameter two and by index one. These admissible choices establish the domains are meaningful while the target still requires equal values.",
+      "quantifiers": "After the primes and their hypotheses there is one existential integer parameter, followed by two existential natural indices. The choices may depend on the given pair.",
+      "scope_and_credit": "The integral witness requirement comes from the third question after Equation Seventy-Three in the authors’ first arXiv version. The positive-index restriction comes from their definition of the sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The convention for index zero is outside the individual sets, and the infinite element adjoined to the global set cannot witness this intersection.",
+      "clause": "nonempty-intersection",
+      "conclusion": "The final Lean equality gives a common element of the two sets. Conversely, membership of a common element in both sets supplies both indices and yields that equality.",
+      "definitions": "Definition Four dot Nineteen assigns each prime the set of finite critical values obtained at positive integer indices. The common element can be expressed by equality of its two indexed representations.",
+      "dependencies": "The equivalence unfolds only Definition Four dot Nineteen and the finite real function from Definition Four dot Two. It does not require any theorem about distribution of real collision parameters.",
+      "hypotheses": "Both indices are positive and both sets are formed using the same parameter, which is an integer greater than one in this question.",
+      "nonvacuity": "Each prime-specific set contains its value at index one for every allowed parameter. The intersection still requires a value common to both sets, exactly as stated in the equality.",
+      "quantifiers": "With the primes and shared parameter fixed, nonempty intersection supplies one value with an existential positive index in each prime-specific set.",
+      "scope_and_credit": "Equation Seventy-Three is the authors’ nonempty-intersection condition. Its third follow-up asks the integer-restricted question formalized by this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc9b3a41c5432dd2013ecb0c0d28bf8ec37b35ec9cf1cca1b21e8f26a27e7ee8",
+  "repository": "lean4human/L4H-20261211-132341-F6C7-IntegerParameterCriticalValueCollision",
+  "reviewer_operation": "site-review-ojvQFsZaiwIbKjrSQ0iSiJzrErGPYXnGwVzvjXDcBqY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The third question after Equation Seventy-Three in Section Eight is posed for an arbitrary fixed pair of distinct primes. Definition Four dot Two gives the complete critical-value formula on its real domain and requires the parameter to exceed one. The third question requires the parameter to be integral, so Lean quantifies over integers with that strict bound and coerces the shared witness for both evaluations. Definition Four dot Nineteen identifies the nonempty intersection with equality at two positive indices. The target preserves these quantifiers, domains, hypotheses and the positive direction of the question.",
+  "source_digest": "3644b816cc7d0f593a4a9cbb467556949b6cd14ad5af06a5639bee99611cc4a1",
+  "target_id": "proposition"
+}

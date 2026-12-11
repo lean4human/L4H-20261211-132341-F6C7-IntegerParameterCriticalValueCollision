@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For real numbers $\\kappa>1$, $x>1$, and $a\\ge 1$, define\n\n$$\nF^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\n\\right).\n$$",
+      "id": "critical-value-function",
+      "lean_fragment": "let criticalValue (k x a : ℝ) : ℝ :=\n    Real.log (((x ^ (a + 1) - 1) ^ k - (x ^ a - 1) ^ k) /\n      ((x ^ (a + 1) - x) ^ k - (x ^ a - x) ^ k)) / (k * Real.log x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given any two distinct primes $p$ and $q$, does there exist an integer $\\kappa>1$ for which the following holds?",
+      "id": "distinct-prime-pairs",
+      "lean_fragment": "∀ p q : ℕ, p.Prime → q.Prime → p ≠ q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The witness $\\kappa$ is an integer greater than $1$ and is viewed as a real number when it is used in $F^{[\\kappa]}$. The indices $i$ and $j$ are positive integers.",
+      "id": "integer-witness-and-positive-indices",
+      "lean_fragment": "∃ k : ℤ, 1 < k ∧ ∃ i j : ℕ, 1 ≤ i ∧ 1 ≤ j ∧\n      criticalValue (k : ℝ) (p : ℝ) (i : ℝ) =\n        criticalValue (k : ℝ) (q : ℝ) (j : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a prime $p$, define its set of critical values by\n\n$$\nE_p^{[\\kappa]}=\\{F^{[\\kappa]}(p,j): j\\in\\mathbb{Z}_{>0}\\}.\n$$\n\nGiven any two distinct primes $p$ and $q$, does there exist an integer $\\kappa>1$ for which the following holds?\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing.\n\\tag{73}\n$$\n\nEquivalently, can one choose an integer $\\kappa>1$ and positive integers $i$ and $j$ for which the following equality holds?\n\n$$\nF^{[\\kappa]}(p,i)=F^{[\\kappa]}(q,j).\n$$",
+      "id": "nonempty-intersection",
+      "lean_fragment": "∃ i j : ℕ, 1 ≤ i ∧ 1 ≤ j ∧\n      criticalValue (k : ℝ) (p : ℝ) (i : ℝ) =\n        criticalValue (k : ℝ) (q : ℝ) (j : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0803259c30de2502f2a9c8050da9b4f93aaf2c5c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the real critical-value function and makes the parameter and the two positive indices explicit. It expresses a common critical value by equality of the values at those indices under the same integer parameter.",
+      "credit": "Steve Fan, Mits Kobayashi and Grant Molnar introduced the critical-value function and the sets indexed by primes and posed the integer-parameter question in Section Eight of the first arXiv version of A family of analogues to the Robin criterion.",
+      "motivation": "A shared critical value is a threshold at which the exponents at two distinct primes can change together for colossally abundant numbers. The question asks whether each pair has such a threshold for some integer parameter greater than one.",
+      "statement": "For real numbers $\\kappa>1$, $x>1$, and $a\\ge 1$, define\n\n$$\nF^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\n\\right).\n$$\n\nFor a prime $p$, define its set of critical values by\n\n$$\nE_p^{[\\kappa]}=\\{F^{[\\kappa]}(p,j): j\\in\\mathbb{Z}_{>0}\\}.\n$$\n\nGiven any two distinct primes $p$ and $q$, does there exist an integer $\\kappa>1$ for which the following holds?\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing.\n\\tag{73}\n$$\n\nEquivalently, can one choose an integer $\\kappa>1$ and positive integers $i$ and $j$ for which the following equality holds?\n\n$$\nF^{[\\kappa]}(p,i)=F^{[\\kappa]}(q,j).\n$$",
+      "title": "Fan–Kobayashi–Molnar question on critical-value collisions at integer parameters"
+    },
+    "zh": {
+      "contribution": "形式化目标固定原文的实值临界值函数，明确给出整数参数及两个正整数指标。两个素数使用同一个参数，以各自在相应指标处的临界值相等来表达交集非空。",
+      "credit": "Steve Fan、Mits Kobayashi 与 Grant Molnar 定义了临界值函数及各素数对应的临界值集合，并在论文 A family of analogues to the Robin criterion 的 arXiv 首版第八节提出整数参数问题。",
+      "motivation": "对这族广义的超丰数而言，共同临界值是两个不同素数的指数可以同时变化的阈值。原题问每一对不同素数是否都能在某个大于一的整数参数下共享一个阈值。",
+      "statement": "对实数 $\\kappa>1$、$x>1$ 和 $a\\ge 1$，定义\n\n$$\nF^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\n\\right).\n$$\n\n对素数 $p$，定义它的临界值集合\n\n$$\nE_p^{[\\kappa]}=\\{F^{[\\kappa]}(p,j): j\\in\\mathbb{Z}_{>0}\\}.\n$$\n\n任给两个不同的素数 $p$ 和 $q$，是否存在整数 $\\kappa>1$ 使下式成立？\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing.\n\\tag{73}\n$$\n\n等价地，是否存在整数 $\\kappa>1$ 和正整数 $i,j$ 使下式成立？\n\n$$\nF^{[\\kappa]}(p,i)=F^{[\\kappa]}(q,j).\n$$",
+      "title": "临界值碰撞的整数参数问题（Fan–Kobayashi–Molnar）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-132341-F6C7-IntegerParameterCriticalValueCollision",
+  "review_scope": {
+    "boundary_cases": "The index one is included. Its smaller denominator power has base zero and positive exponent. The parameter one and zero indices are excluded by the stated bounds, and the infinite value adjoined to the global set does not belong to a prime-specific set.",
+    "correspondence": {
+      "conclusion": "For every such pair of primes there exist one integer parameter and two positive indices with equal real critical values. Each prime is evaluated at its own index under the shared parameter.",
+      "correspondence": "A value in both prime-specific sets has a positive integer index at each prime by Definition Four dot Nineteen. Conversely the two indexed equal values exhibit one element of the intersection in Equation Seventy-Three.",
+      "definitions": "Definition Four dot Two supplies the real critical-value function in the local Lean definition. Definition Four dot Nineteen supplies the set of its values at positive integral indices for each prime.",
+      "hypotheses": "The two natural numbers are distinct primes. The parameter is an integer strictly larger than one and the two indices are positive. The prime bases and positive indices satisfy the analytic domain of the source function.",
+      "reviewer": "site-review-ojvQFsZaiwIbKjrSQ0iSiJzrErGPYXnGwVzvjXDcBqY",
+      "scope": "The target is the positive assertion posed in the third question. The neighboring questions in the same paragraph concern real parameters and include a separate question about large parameters.",
+      "source_statement": "Section Eight, page forty-one, asks in the third question after Equation Seventy-Three whether the two given distinct primes have a collision at an integral parameter."
+    },
+    "dependencies": "The statement uses Mathlib real logarithms and real exponentiation, integer and natural number casts, and natural primality. Its source correspondence uses Definitions Four dot Two and Four dot Nineteen and the third question after Equation Seventy-Three.",
+    "domains": "Primes and positive indices are represented by natural numbers with the requisite predicates or lower bounds. The common parameter is an integer, coerced to the reals for the critical-value function along with the bases and indices.",
+    "nonvacuity": "Distinct natural primes such as two and three meet the hypotheses. For every allowed parameter, base and index, the logarithm takes a positive ratio and the outer denominator is positive, so the real expression has the mathematical meaning required by the question.",
+    "preparer": "site-publication-0803259c30de2502f2a9c8050da9b4f93aaf2c5c",
+    "reviewer": "site-review-ojvQFsZaiwIbKjrSQ0iSiJzrErGPYXnGwVzvjXDcBqY",
+    "source_sha256": "3644b816cc7d0f593a4a9cbb467556949b6cd14ad5af06a5639bee99611cc4a1",
+    "target_digest": "6a73236edcab6fbd24a6e30c25d3cc2b742a6cd9ffa30647d65a18b0e4e7a5e8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Steve Fan",
+      "Mits Kobayashi",
+      "Grant Molnar"
+    ],
+    "locator": "Section Eight, page forty-one, the third question immediately following Equation Seventy-Three",
+    "path": "README.md",
+    "prior_credit": "Steve Fan, Mits Kobayashi and Grant Molnar defined the critical-value function and the sets associated to individual primes, and posed the integer parameter question in the final section of their first arXiv version.",
+    "revision": "0803259c30de2502f2a9c8050da9b4f93aaf2c5c",
+    "sha256": "3644b816cc7d0f593a4a9cbb467556949b6cd14ad5af06a5639bee99611cc4a1"
+  },
+  "source_digest": "3644b816cc7d0f593a4a9cbb467556949b6cd14ad5af06a5639bee99611cc4a1",
+  "sources": {
+    "README.md": {
+      "sha256": "3644b816cc7d0f593a4a9cbb467556949b6cd14ad5af06a5639bee99611cc4a1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let criticalValue (k x a : ℝ) : ℝ :=\n    Real.log (((x ^ (a + 1) - 1) ^ k - (x ^ a - 1) ^ k) /\n      ((x ^ (a + 1) - x) ^ k - (x ^ a - x) ^ k)) / (k * Real.log x)\n  ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q →\n    ∃ k : ℤ, 1 < k ∧ ∃ i j : ℕ, 1 ≤ i ∧ 1 ≤ j ∧\n      criticalValue (k : ℝ) (p : ℝ) (i : ℝ) =\n        criticalValue (k : ℝ) (q : ℝ) (j : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "6a73236edcab6fbd24a6e30c25d3cc2b742a6cd9ffa30647d65a18b0e4e7a5e8"
+  },
+  "target_id": "proposition"
+}
