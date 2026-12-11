@@ -24,6 +24,30 @@
           "value": "共同临界值对应两个素数的指数都可以变化的阈值。本题问任意一对不同素数能否在某个大于一的整数参数下共享这样的阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "The index one is included. Its smaller denominator power has base zero and positive exponent. The parameter one and zero indices are excluded by the stated bounds, and the infinite value adjoined to the global set does not belong to a prime-specific set.",
+        "correspondence": {
+          "conclusion": "For every such pair of primes there exist one integer parameter and two positive indices with equal real critical values. Each prime is evaluated at its own index under the shared parameter.",
+          "correspondence": "A value in both prime-specific sets has a positive integer index at each prime by Definition Four dot Nineteen. Conversely the two indexed equal values exhibit one element of the intersection in Equation Seventy-Three.",
+          "definitions": "Definition Four dot Two supplies the real critical-value function in the local Lean definition. Definition Four dot Nineteen supplies the set of its values at positive integral indices for each prime.",
+          "hypotheses": "The two natural numbers are distinct primes. The parameter is an integer strictly larger than one and the two indices are positive. The prime bases and positive indices satisfy the analytic domain of the source function.",
+          "reviewer": "site-review-ojvQFsZaiwIbKjrSQ0iSiJzrErGPYXnGwVzvjXDcBqY",
+          "scope": "The target is the positive assertion posed in the third question. The neighboring questions in the same paragraph concern real parameters and include a separate question about large parameters.",
+          "source_statement": "Section Eight, page forty-one, asks in the third question after Equation Seventy-Three whether the two given distinct primes have a collision at an integral parameter."
+        },
+        "dependencies": "The statement uses Mathlib real logarithms and real exponentiation, integer and natural number casts, and natural primality. Its source correspondence uses Definitions Four dot Two and Four dot Nineteen and the third question after Equation Seventy-Three.",
+        "domains": "Primes and positive indices are represented by natural numbers with the requisite predicates or lower bounds. The common parameter is an integer, coerced to the reals for the critical-value function along with the bases and indices.",
+        "evidence": {
+          "audit_sha256": "c12174fe28526ac6486f8ee5374da43903da93122bf32e386c0b16bea018c437",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc9b3a41c5432dd2013ecb0c0d28bf8ec37b35ec9cf1cca1b21e8f26a27e7ee8"
+        },
+        "nonvacuity": "Distinct natural primes such as two and three meet the hypotheses. For every allowed parameter, base and index, the logarithm takes a positive ratio and the outer denominator is positive, so the real expression has the mathematical meaning required by the question.",
+        "preparer": "site-publication-0803259c30de2502f2a9c8050da9b4f93aaf2c5c",
+        "reviewer": "site-review-ojvQFsZaiwIbKjrSQ0iSiJzrErGPYXnGwVzvjXDcBqY",
+        "source_sha256": "3644b816cc7d0f593a4a9cbb467556949b6cd14ad5af06a5639bee99611cc4a1",
+        "target_digest": "6a73236edcab6fbd24a6e30c25d3cc2b742a6cd9ffa30647d65a18b0e4e7a5e8"
+      },
       "source": {
         "authors": [
           "Steve Fan",
@@ -36,7 +60,7 @@
         "revision": "0803259c30de2502f2a9c8050da9b4f93aaf2c5c",
         "sha256": "3644b816cc7d0f593a4a9cbb467556949b6cd14ad5af06a5639bee99611cc4a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6a73236edcab6fbd24a6e30c25d3cc2b742a6cd9ffa30647d65a18b0e4e7a5e8"
     }
   }
