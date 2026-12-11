@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-132341-F6C7-IntegerParameterCriticalValueCollision",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For real numbers $\\kappa>1$, $x>1$, and $a\\ge 1$, define\n\n$$\nF^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\n\\right).\n$$\n\nFor a prime $p$, define its set of critical values by\n\n$$\nE_p^{[\\kappa]}=\\{F^{[\\kappa]}(p,j): j\\in\\mathbb{Z}_{>0}\\}.\n$$\n\nGiven any two distinct primes $p$ and $q$, does there exist an integer $\\kappa>1$ for which the following holds?\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing.\n\\tag{73}\n$$\n\nEquivalently, can one choose an integer $\\kappa>1$ and positive integers $i$ and $j$ for which the following equality holds?\n\n$$\nF^{[\\kappa]}(p,i)=F^{[\\kappa]}(q,j).\n$$",
+          "title": "Fan–Kobayashi–Molnar question on critical-value collisions at integer parameters",
+          "value": "A common critical value is a threshold at which the exponents of both primes can change. The question asks whether every pair of distinct primes can share such a threshold for some integer parameter greater than one."
+        },
+        "zh": {
+          "statement": "对实数 $\\kappa>1$、$x>1$ 和 $a\\ge 1$，定义\n\n$$\nF^{[\\kappa]}(x,a)=\\frac{1}{\\kappa\\log x}\\log\\!\\left(\n\\frac{(x^{a+1}-1)^\\kappa-(x^a-1)^\\kappa}\n     {(x^{a+1}-x)^\\kappa-(x^a-x)^\\kappa}\n\\right).\n$$\n\n对素数 $p$，定义它的临界值集合\n\n$$\nE_p^{[\\kappa]}=\\{F^{[\\kappa]}(p,j): j\\in\\mathbb{Z}_{>0}\\}.\n$$\n\n任给两个不同的素数 $p$ 和 $q$，是否存在整数 $\\kappa>1$ 使下式成立？\n\n$$\nE_p^{[\\kappa]}\\cap E_q^{[\\kappa]}\\ne\\varnothing.\n\\tag{73}\n$$\n\n等价地，是否存在整数 $\\kappa>1$ 和正整数 $i,j$ 使下式成立？\n\n$$\nF^{[\\kappa]}(p,i)=F^{[\\kappa]}(q,j).\n$$",
+          "title": "临界值碰撞的整数参数问题（Fan–Kobayashi–Molnar）",
+          "value": "共同临界值对应两个素数的指数都可以变化的阈值。本题问任意一对不同素数能否在某个大于一的整数参数下共享这样的阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Steve Fan",
+          "Mits Kobayashi",
+          "Grant Molnar"
+        ],
+        "locator": "Section Eight, page forty-one, the third question immediately following Equation Seventy-Three",
+        "path": "README.md",
+        "prior_credit": "Steve Fan, Mits Kobayashi and Grant Molnar defined the critical-value function and the sets associated to individual primes, and posed the integer parameter question in the final section of their first arXiv version.",
+        "revision": "0803259c30de2502f2a9c8050da9b4f93aaf2c5c",
+        "sha256": "3644b816cc7d0f593a4a9cbb467556949b6cd14ad5af06a5639bee99611cc4a1"
+      },
+      "state": "preparing",
+      "target_digest": "6a73236edcab6fbd24a6e30c25d3cc2b742a6cd9ffa30647d65a18b0e4e7a5e8"
+    }
+  }
 }
